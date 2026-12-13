@@ -7,11 +7,11 @@ Official Android APK distribution repository for **[PeerPizza](https://peerpizza
 - **Latest Release APK:** [Download PeerPizza.apk](https://github.com/vishvajeet2012/peerpizza-apk/releases/latest/download/PeerPizza.apk)
 - **All Releases & Checksums:** [GitHub Releases](https://github.com/vishvajeet2012/peerpizza-apk/releases)
 
-## Latest Version (`v2.2.1`)
+## Latest Version (`v2.2.2`)
 
-- **Version:** `2.2.1` (`versionCode: 6`)
+- **Version:** `2.2.2` (`versionCode: 7`)
 - **Min Android / Target:** Android 11+ / Android 15 & 16 tested packaging
-- **SHA-256:** `954848ed03ee010e3470354367dce22309782c22acd394b2d985d3bfe06352bf`
+- **SHA-256:** `2fac7b724bddf0fe81933179d04a00396c2529a8a791790039ba100fad259d42`
 
 ### Features
 - Instant 4-digit anonymous rooms (24h auto-cleanup + Burn Room timer + optional 4-digit PIN)
