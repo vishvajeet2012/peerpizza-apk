@@ -1,0 +1,38 @@
+name: Publish APK Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'PeerPizza.apk'
+      - 'VERSION'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish PeerPizza.apk Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f PeerPizza.apk ] || [ ! -f VERSION ]; then
+            echo "Missing PeerPizza.apk or VERSION"
+            exit 1
+          fi
+          VERSION=$(tr -d '[:space:]' < VERSION)
+          TAG="v${VERSION}"
+          SHA256=$(sha256sum PeerPizza.apk | awk '{print $1}')
+          NOTES="PeerPizza Android v${VERSION} — SHA-256: \`${SHA256}\`"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" PeerPizza.apk --clobber
+            gh release edit "$TAG" --latest --prerelease=false --title "PeerPizza Android v${VERSION}" --notes "$NOTES"
+          else
+            gh release create "$TAG" PeerPizza.apk --latest --title "PeerPizza Android v${VERSION}" --notes "$NOTES"
+          fi
